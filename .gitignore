@@ -50,3 +50,6 @@ _site/
 ### JMeter ###
 jmeter.log
 *.jtl
+
+docs/*.pdf
+docs/*.docx
