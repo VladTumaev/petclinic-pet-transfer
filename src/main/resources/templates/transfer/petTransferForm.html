@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" th:replace="~{fragments/layout :: layout (~{::body},'owners')}">
+
+<body>
+
+  <h2 th:text="#{transfer.title}">Смена владельца питомца</h2>
+
+  <div th:if="${transferError}" class="alert alert-danger" role="alert" th:text="${transferError}"></div>
+
+  <table class="table table-striped">
+    <tr>
+      <th th:text="#{transfer.pet}">Питомец</th>
+      <td><strong th:text="${pet.name}">Leo</strong></td>
+    </tr>
+    <tr>
+      <th th:text="#{transfer.birthDate}">Дата рождения</th>
+      <td th:text="${#temporals.format(pet.birthDate, 'yyyy-MM-dd')}">2010-09-07</td>
+    </tr>
+    <tr>
+      <th th:text="#{transfer.type}">Вид</th>
+      <td th:text="${pet.type}">cat</td>
+    </tr>
+    <tr>
+      <th th:text="#{transfer.currentOwner}">Текущий владелец</th>
+      <td>
+        <a th:href="@{/owners/{id}(id=${owner.id})}"
+           th:text="${owner.firstName + ' ' + owner.lastName}">George Franklin</a>
+      </td>
+    </tr>
+    <tr>
+      <th th:text="#{transfer.savedVisits}">Сохранённые посещения</th>
+      <td th:text="${#lists.size(pet.visits)}">0</td>
+    </tr>
+  </table>
+
+  <h3 th:text="#{transfer.sectionForm}">Передача новому владельцу</h3>
+  <form th:action="@{/owners/{ownerId}/pets/{petId}/transfer(ownerId=${owner.id},petId=${pet.id})}"
+        method="post" class="mb-4">
+    <div class="mb-3">
+      <label for="targetOwnerId" class="form-label" th:text="#{transfer.newOwner}">Новый владелец</label>
+      <select id="targetOwnerId" name="targetOwnerId" class="form-select" required>
+        <option value="" th:text="#{transfer.selectOwner}">-- Выберите нового владельца --</option>
+        <option th:each="candidate : ${targetOwners}"
+                th:value="${candidate.id}"
+                th:selected="${submittedTargetOwnerId != null and submittedTargetOwnerId == candidate.id}"
+                th:text="${candidate.firstName + ' ' + candidate.lastName + ' (id=' + candidate.id + ', ' + candidate.city + ')'}">
+          Betty Davis
+        </option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="reason" class="form-label" th:text="#{transfer.reasonLabel}">Причина передачи (до 500 символов)</label>
+      <textarea id="reason" name="reason" class="form-control" rows="3" maxlength="500"
+                placeholder="Например: передача родственнику в связи с переездом"
+                required th:text="${submittedReason}"></textarea>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button type="submit" class="btn btn-primary" th:text="#{transfer.submit}">Передать питомца</button>
+      <a th:href="@{/owners/{id}(id=${owner.id})}" class="btn btn-secondary" th:text="#{transfer.cancel}">Отмена</a>
+    </div>
+  </form>
+
+  <h3 th:text="#{transfer.historyTitle}">История смены владельца</h3>
+  <p th:if="${#lists.isEmpty(transferHistory)}" class="text-muted" th:text="#{transfer.noHistory}">
+    Передачи данного питомца ещё не выполнялись.
+  </p>
+
+  <table th:if="${!#lists.isEmpty(transferHistory)}" class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th th:text="#{transfer.historyDate}">Дата и время</th>
+        <th th:text="#{transfer.historyFrom}">Прежний владелец</th>
+        <th th:text="#{transfer.historyTo}">Новый владелец</th>
+        <th th:text="#{transfer.historyReason}">Причина</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="item : ${transferHistory}">
+        <td th:text="${#temporals.format(item.transferredAt, 'dd.MM.yyyy HH:mm')}">17.12.2026 12:00</td>
+        <td>
+          <a th:href="@{/owners/{id}(id=${item.fromOwnerId})}" th:text="${item.fromOwnerName}">Jean Coleman</a>
+        </td>
+        <td>
+          <a th:href="@{/owners/{id}(id=${item.toOwnerId})}" th:text="${item.toOwnerName}">George Franklin</a>
+        </td>
+        <td th:text="${item.reason}">Передача родственнику</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

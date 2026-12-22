@@ -1,0 +1,63 @@
+{
+  "description": "Тестовые наборы данных для проверки модуля смены владельца питомца (Вариант 18)",
+  "valid_transfers": [
+    {
+      "case": "TC-01 / TC-11",
+      "petId": 7,
+      "petName": "Samantha",
+      "fromOwnerId": 6,
+      "fromOwnerName": "Jean Coleman",
+      "toOwnerId": 1,
+      "toOwnerName": "George Franklin",
+      "reason": "Передача родственнику в связи с переездом"
+    },
+    {
+      "case": "Повторная передача",
+      "petId": 7,
+      "petName": "Samantha",
+      "fromOwnerId": 1,
+      "fromOwnerName": "George Franklin",
+      "toOwnerId": 2,
+      "toOwnerName": "Betty Davis",
+      "reason": "Смена места жительства нового владельца"
+    }
+  ],
+  "invalid_and_boundary_cases": [
+    {
+      "case": "TC-02",
+      "description": "Попытка передачи тому же самому владельцу",
+      "fromOwnerId": 6,
+      "petId": 7,
+      "toOwnerId": 6,
+      "reason": "Ошибочный перенос",
+      "expected": "Отклонение с ошибкой IllegalArgumentException"
+    },
+    {
+      "case": "TC-03",
+      "description": "Пустая или пробельная причина",
+      "fromOwnerId": 6,
+      "petId": 7,
+      "toOwnerId": 1,
+      "reason": "   ",
+      "expected": "Отклонение с ошибкой IllegalArgumentException"
+    },
+    {
+      "case": "TC-04",
+      "description": "Причина длиннее 500 символов (501 символ)",
+      "fromOwnerId": 6,
+      "petId": 7,
+      "toOwnerId": 1,
+      "reasonLength": 501,
+      "expected": "Отклонение с ошибкой IllegalArgumentException"
+    },
+    {
+      "case": "TC-07",
+      "description": "Питомец не принадлежит указанному текущему владельцу",
+      "fromOwnerId": 6,
+      "petId": 999,
+      "toOwnerId": 1,
+      "reason": "Переезд",
+      "expected": "Отклонение с ошибкой IllegalArgumentException"
+    }
+  ]
+}

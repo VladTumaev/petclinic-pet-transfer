@@ -13,6 +13,8 @@
   <div th:if="${error}" class="alert alert-danger" id="error-message">
     <span th:text="${error}"></span>
   </div>
+  <div th:if="${transferMessage}" class="alert alert-success" role="status" th:text="${transferMessage}"></div>
+<div th:if="${transferError}" class="alert alert-danger" role="alert" th:text="${transferError}"></div>
 
   <table class="table table-striped" th:object="${owner}">
     <tr>
@@ -71,6 +73,7 @@
           <tr>
             <td><a th:href="@{__${owner.id}__/pets/__${pet.id}__/edit}" th:text="#{editPet}">Edit Pet</a></td>
             <td><a th:href="@{__${owner.id}__/pets/__${pet.id}__/visits/new}" th:text="#{addVisit}">Add Visit</a></td>
+            <td><a th:href="@{__${owner.id}__/pets/__${pet.id}__/transfer}" th:text="#{transfer.action}">Передать владельцу</a></td>
           </tr>
         </table>
       </td>
